@@ -120,9 +120,9 @@ openmrs-docker ces-ci destroy
 
 ## CI and Publishing
 
-CI is handled by GitHub Actions. On every push to `master`, the [Build and deploy](.github/workflows/build-and-deploy.yml) workflow:
+CI is handled by GitHub Actions. On every push to `master`, the [Build and deploy](.github/workflows/build-and-deploy-to-openmrs-jfrog.yml) workflow:
 
-1. Builds and publishes the Maven artifact to [Maven Central](https://central.sonatype.com/artifact/org.pih.openmrs/ces-distro) as `org.pih.openmrs:ces-distro`.
+1. Builds and publishes the Maven artifact `org.pih.openmrs:ces-distro` to the OpenMRS JFrog: snapshots to [`modules-pih-snapshots`](https://openmrs.jfrog.io/artifactory/modules-pih-snapshots/org/pih/openmrs/ces-distro/), releases (from the [release workflow](.github/workflows/release-to-openmrs-jfrog.yml)) to [`modules-pih`](https://openmrs.jfrog.io/artifactory/modules-pih/org/pih/openmrs/ces-distro/).
 2. Builds and pushes a multi-platform Docker image (amd64 + arm64) to Docker Hub at [`partnersinhealth/ces-emr`](https://hub.docker.com/r/partnersinhealth/ces-emr), tagged with both `latest` and the Maven project version.
 3. Fires the existing Bamboo `ces-ci` and App Cluster deploy triggers.
 
